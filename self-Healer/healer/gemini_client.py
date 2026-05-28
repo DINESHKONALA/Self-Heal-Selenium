@@ -9,7 +9,7 @@ import string
 # ==========================
 # Initializing the modern GenAI Client with your API key
 client = genai.Client(
-    api_key="AIzaSyD5aUTydZFl26YetQ36_tKaB2x26Q8IZQU"
+    api_key=os.environ.get("", "YOUR_GEMINI_API_KEY_HERE")
 )
 
 # ==========================
