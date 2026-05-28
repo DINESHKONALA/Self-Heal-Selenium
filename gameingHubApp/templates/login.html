@@ -1,0 +1,119 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+
+    <title>Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2>Login</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="/checklogin" method="POST">
+
+        <input type="text"
+               name="username"
+               placeholder="Enter Username"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               required>
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <p>
+        Don't have account?
+        <a href="/register">
+            Register Here
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="form-container"
+     id="{{ locators.form }}">
+
+    <h2>Login</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="/checklogin" method="POST">
+
+        <input type="text"
+
+               id="{{ locators.username }}"
+
+               data-ai="username-field"
+
+               name="username"
+               placeholder="Enter Username"
+               required>
+
+        <input type="password"
+
+               id="{{ locators.password }}"
+
+               data-ai="password-field"
+
+               name="password"
+               placeholder="Enter Password"
+               required>
+
+        <button type="submit"
+
+                id="{{ locators.login_btn }}"
+
+                data-ai="login-button">
+
+            Login
+
+        </button>
+
+    </form>
+
+    <p>
+        Don't have account?
+        <a href="/register">
+            Register Here
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

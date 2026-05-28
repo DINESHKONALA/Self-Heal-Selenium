@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Payment Page</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <h2>My Shop</h2>
+
+    <div class="nav-links">
+
+        <a href="/home">Home</a>
+
+        <a href="/cart">Cart</a>
+
+        <a href="/payment">Payment</a>
+
+        <a href="/">Logout</a>
+
+    </div>
+
+</div>
+
+<!-- PAYMENT FORM -->
+
+<div class="payment-container">
+
+    <h1>Payment Details</h1>
+
+    <form onsubmit="return validateForm()"
+          action="/placeorder"
+          method="POST">
+
+        <!-- CARD HOLDER -->
+
+        <label>Card Holder Name</label>
+
+        <input type="text"
+               id="cardname"
+               placeholder="Enter Card Holder Name">
+
+        <!-- CARD NUMBER -->
+
+        <label>Card Number</label>
+
+        <input type="text"
+               id="cardnumber"
+               placeholder="Enter 16 Digit Card Number"
+               maxlength="16">
+
+        <!-- EXPIRY -->
+
+        <label>Expiry Date</label>
+
+        <input type="month"
+               id="expiry">
+
+        <!-- CVV -->
+
+        <label>CVV</label>
+
+        <input type="password"
+               id="cvv"
+               placeholder="Enter CVV"
+               maxlength="3">
+
+        <!-- PHONE -->
+
+        <label>Phone Number</label>
+
+        <input type="text"
+               id="phone"
+               placeholder="Enter Phone Number"
+               maxlength="10">
+
+        <!-- EMAIL -->
+
+        <label>Email</label>
+
+        <input type="text"
+               id="email"
+               placeholder="Enter Email">
+
+        <!-- ADDRESS -->
+
+        <label>Address</label>
+
+        <textarea id="address"
+                  placeholder="Enter Delivery Address"></textarea>
+
+        <!-- ERROR -->
+
+        <p id="error-message"></p>
+
+        <!-- BUTTON -->
+
+        <button type="submit">Make Payment</button>
+
+    </form>
+
+</div>
+
+<script>
+
+function validateForm(){
+
+    let cardname =
+        document.getElementById("cardname").value.trim();
+
+    let cardnumber =
+        document.getElementById("cardnumber").value.trim();
+
+    let expiry =
+        document.getElementById("expiry").value;
+
+    let cvv =
+        document.getElementById("cvv").value.trim();
+
+    let phone =
+        document.getElementById("phone").value.trim();
+
+    let email =
+        document.getElementById("email").value.trim();
+
+    let address =
+        document.getElementById("address").value.trim();
+
+    let error =
+        document.getElementById("error-message");
+
+    error.innerHTML = "";
+
+    // CARD HOLDER
+
+    if(cardname === ""){
+
+        error.innerHTML =
+            "Card holder name is required";
+
+        return false;
+    }
+
+    if(!/^[A-Za-z ]+$/.test(cardname)){
+
+        error.innerHTML =
+            "Card holder name must contain only letters";
+
+        return false;
+    }
+
+    // CARD NUMBER
+
+    if(cardnumber === ""){
+
+        error.innerHTML =
+            "Card number is required";
+
+        return false;
+    }
+
+    if(!/^[0-9]+$/.test(cardnumber)){
+
+        error.innerHTML =
+            "Card number must contain only digits";
+
+        return false;
+    }
+
+    if(cardnumber.length !== 16){
+
+        error.innerHTML =
+            "Card number must contain exactly 16 digits";
+
+        return false;
+    }
+
+    // EXPIRY
+
+    if(expiry === ""){
+
+        error.innerHTML =
+            "Expiry date is required";
+
+        return false;
+    }
+
+    let today = new Date();
+
+    let selectedDate = new Date(expiry);
+
+    if(selectedDate < today){
+
+        error.innerHTML =
+            "Card expiry date is invalid";
+
+        return false;
+    }
+
+    // CVV
+
+    if(cvv === ""){
+
+        error.innerHTML =
+            "CVV is required";
+
+        return false;
+    }
+
+    if(!/^[0-9]+$/.test(cvv)){
+
+        error.innerHTML =
+            "CVV must contain only digits";
+
+        return false;
+    }
+
+    if(cvv.length !== 3){
+
+        error.innerHTML =
+            "CVV must contain exactly 3 digits";
+
+        return false;
+    }
+
+    // PHONE
+
+    if(phone === ""){
+
+        error.innerHTML =
+            "Phone number is required";
+
+        return false;
+    }
+
+    if(!/^[0-9]+$/.test(phone)){
+
+        error.innerHTML =
+            "Phone number must contain only digits";
+
+        return false;
+    }
+
+    if(phone.length !== 10){
+
+        error.innerHTML =
+            "Phone number must contain exactly 10 digits";
+
+        return false;
+    }
+
+    // EMAIL
+
+   // EMAIL VALIDATION
+
+if(email === ""){
+
+error.innerHTML =
+    "Email is required";
+
+return false;
+}
+
+// MUST END WITH @gmail.com
+
+let gmailPattern =
+/^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+if(!gmailPattern.test(email)){
+
+error.innerHTML =
+    "Enter Valid Email";
+
+return false;
+}
+
+    // ADDRESS
+
+    if(address === ""){
+
+        error.innerHTML =
+            "Address is required";
+
+        return false;
+    }
+
+    if(address.length < 10){
+
+        error.innerHTML =
+            "Address must contain at least 10 characters";
+
+        return false;
+    }
+
+    alert("Payment Successful!");
+
+    return true;
+}
+
+</script>
+
+</body>
+</html>

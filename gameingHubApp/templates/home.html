@@ -1,0 +1,140 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+
+    <title>Home</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2>My Shop</h2>
+
+    <div>
+
+        <a href="/home">Home</a>
+
+        <a href="/cart">Cart</a>
+
+        <a href="/">Logout</a>
+
+    </div>
+
+</div>
+
+<h1 class="title">
+    Products
+</h1>
+
+<div class="products">
+
+{% for product in products %}
+
+<div class="card">
+
+    <img src="{{ url_for('static',
+    filename='images/' + product[3]) }}">
+
+    <h3>{{ product[1] }}</h3>
+
+    <p>₹{{ product[2] }}</p>
+
+    <a href="/addtocart/{{ product[1] }}/{{ product[2] }}">
+
+        <button>Add To Cart</button>
+
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Home</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="navbar"
+     id="{{ locators.navbar }}">
+
+    <h2>My Shop</h2>
+
+    <div class="nav-links">
+
+        <a href="/home">Home</a>
+
+        <a href="/cart">Cart</a>
+
+        <a href="/">Logout</a>
+
+    </div>
+
+</div>
+
+<h1 class="title"
+    id="{{ locators.title }}"
+    data-ai="products-title">
+
+    Products
+
+</h1>
+
+<div class="products"
+     id="{{ locators.products_section }}">
+
+{% for product in products %}
+
+<div class="card"
+
+     id="card_{{ range(1000,9999) | random }}"
+
+     data-ai="product-card">
+
+    <img src="{{ url_for('static',
+    filename='images/' + product[3]) }}">
+
+    <h3>{{ product[1] }}</h3>
+
+    <p>₹{{ product[2] }}</p>
+
+    <a href="/addtocart/{{ product[1] }}/{{ product[2] }}">
+
+        <button
+
+            id="{{ locators.add_btn }}_{{ loop.index }}"
+
+            data-ai="add-to-cart">
+
+            Add To Cart
+
+        </button>
+
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
